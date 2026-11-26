@@ -33,24 +33,7 @@ own laptops after signing in with their university Active Directory account.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    subgraph Server["Windows server"]
-        P["Admin panel<br/>PHP + vanilla JS<br/>SQLite"]
-        F["feed.php<br/>authenticating proxy"]
-        G[("ProGet<br/>private NuGet feed")]
-        M["MeshCentral"]
-    end
-    A["Agent on every lab PC<br/>PowerShell + Chocolatey"] -- "status, inventory, logins" --> P
-    P -- "apps + strategy per PC" --> A
-    A -- "packages" --> G
-    S["Student installer<br/>PowerShell WinForms"] -- "AD sign-in → session token" --> P
-    S -- "packages, with the session token" --> F
-    F -- "real API key (never leaves the server)" --> G
-    P -- "remote desktop, terminal,<br/>Wake-on-LAN, commands" --> M
-    M --- A
-    AD[("Active Directory")] --- P
-```
+![Architecture](docs/architecture.svg)
 
 ## Screenshots
 
