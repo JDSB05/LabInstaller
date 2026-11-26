@@ -66,7 +66,7 @@ the original code.
 
 - **Panel:** PHP 8, SQLite, vanilla JavaScript (no framework), CSS with light/dark theme
 - **Agent and student installer:** PowerShell 5.1, WinForms, Chocolatey
-- **Infrastructure:** ProGet (private NuGet feeds), MeshCentral (remote access), Active Directory, IIS/Apache on Windows Server
+- **Infrastructure:** ProGet (private NuGet feeds), MeshCentral (remote access), Active Directory, XAMPP (Apache + PHP) on Windows Server
 
 ## How it was built
 
